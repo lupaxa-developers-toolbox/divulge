@@ -12,9 +12,7 @@ def test_module_system_and_info(capsys: pytest.CaptureFixture[str]) -> None:
     divulge.system("job")
     divulge.info("ok")
     captured = capsys.readouterr()
-    assert captured.out == (
-        f"{painted('[ System ] job', 'dark_grey')}\n{painted('[ Info ] ok', 'light_cyan')}\n"
-    )
+    assert captured.out == (f"{painted('[ System ] job', 'dark_grey')}\n{painted('[ Info ] ok', 'light_cyan')}\n")
 
 
 def test_module_configure_and_restore(capsys: pytest.CaptureFixture[str]) -> None:
@@ -36,12 +34,7 @@ def test_module_configure_and_restore(capsys: pytest.CaptureFixture[str]) -> Non
         ("system", "[ System ]", "out"),
     ],
 )
-def test_module_functions_use_default_prefix_and_stream(
-    func_name: str,
-    prefix: str,
-    stream: str,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
+def test_module_functions_use_default_prefix_and_stream(func_name: str, prefix: str, stream: str, capsys: pytest.CaptureFixture[str]) -> None:
     getattr(divulge, func_name)("hello")
     captured = capsys.readouterr()
     written = captured.out if stream == "out" else captured.err

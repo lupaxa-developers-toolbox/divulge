@@ -44,13 +44,7 @@ class Engine:
     warn = warning
     ok = success
 
-    def _show_with_level(
-        self,
-        level: str,
-        message: Any,
-        options: dict[str, Any],
-        stream: TextIO,
-    ) -> None:
+    def _show_with_level(self, level: str, message: Any, options: dict[str, Any], stream: TextIO) -> None:
         colour_key = f"{level}_colour"
         prefix_key = f"{level}_prefix"
         settings = self._build_settings(options, colour_key, prefix_key)
@@ -65,12 +59,7 @@ class Engine:
             text = colored(text, colour, attrs=attrs, force_color=True)
         print(text, file=stream)
 
-    def _build_settings(
-        self,
-        call_options: dict[str, Any],
-        colour_key: str,
-        prefix_key: str,
-    ) -> dict[str, Any]:
+    def _build_settings(self, call_options: dict[str, Any], colour_key: str, prefix_key: str) -> dict[str, Any]:
         merged: dict[str, Any] = {**self._config.as_dict(), **call_options}
         if "color" in merged and "colour" not in merged:
             merged["colour"] = merged.pop("color")
@@ -95,10 +84,7 @@ class Engine:
         return pprint.pformat(message, width=80, compact=True)
 
     @staticmethod
-    def _merge_into_config(
-        base_config: DivulgeConfig,
-        updates: dict[str, Any],
-    ) -> DivulgeConfig:
+    def _merge_into_config(base_config: DivulgeConfig, updates: dict[str, Any]) -> DivulgeConfig:
         allowed = base_config.as_dict()
         filtered = {key: value for key, value in updates.items() if key in allowed}
         return replace(base_config, **filtered)
